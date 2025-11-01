@@ -1,0 +1,190 @@
+{
+  "name": "collab-room-vscode",
+  "displayName": "Collab Room - Collaborative Development",
+  "description": "Connect your VS Code to Collab Room for real-time collaborative development",
+  "version": "1.0.0",
+  "publisher": "collab-room",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other",
+    "Extension Packs"
+  ],
+  "keywords": [
+    "collaboration",
+    "real-time",
+    "team",
+    "sync",
+    "git"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "collabRoom.connect",
+        "title": "Connect to Collab Room",
+        "category": "Collab Room"
+      },
+      {
+        "command": "collabRoom.disconnect",
+        "title": "Disconnect from Collab Room",
+        "category": "Collab Room"
+      },
+      {
+        "command": "collabRoom.joinRoom",
+        "title": "Join Room",
+        "category": "Collab Room"
+      },
+      {
+        "command": "collabRoom.syncFiles",
+        "title": "Sync Files",
+        "category": "Collab Room"
+      },
+      {
+        "command": "collabRoom.pullFiles",
+        "title": "Pull Latest Files",
+        "category": "Collab Room"
+      },
+      {
+        "command": "collabRoom.runCommand",
+        "title": "Run Team Command",
+        "category": "Collab Room"
+      },
+      {
+        "command": "collabRoom.deploy",
+        "title": "Deploy Project",
+        "category": "Collab Room"
+      },
+      {
+        "command": "collabRoom.showPanel",
+        "title": "Show Collab Room Panel",
+        "category": "Collab Room"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "collabRoom",
+          "title": "Collab Room",
+          "icon": "$(live-share)"
+        }
+      ]
+    },
+    "views": {
+      "collabRoom": [
+        {
+          "id": "collabRoom.teamView",
+          "name": "Team Members",
+          "when": "collabRoom.connected"
+        },
+        {
+          "id": "collabRoom.projectView",
+          "name": "Projects",
+          "when": "collabRoom.connected"
+        },
+        {
+          "id": "collabRoom.deploymentView",
+          "name": "Deployments",
+          "when": "collabRoom.connected"
+        }
+      ]
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "collabRoom.connect",
+          "when": "!collabRoom.connected"
+        },
+        {
+          "command": "collabRoom.disconnect",
+          "when": "collabRoom.connected"
+        },
+        {
+          "command": "collabRoom.joinRoom",
+          "when": "collabRoom.connected"
+        },
+        {
+          "command": "collabRoom.syncFiles",
+          "when": "collabRoom.connected"
+        },
+        {
+          "command": "collabRoom.pullFiles",
+          "when": "collabRoom.connected"
+        },
+        {
+          "command": "collabRoom.runCommand",
+          "when": "collabRoom.connected"
+        },
+        {
+          "command": "collabRoom.deploy",
+          "when": "collabRoom.connected"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "collabRoom.syncFiles",
+          "when": "view == collabRoom.projectView",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Collab Room",
+      "properties": {
+        "collabRoom.serverUrl": {
+          "type": "string",
+          "default": "http://localhost:5000",
+          "description": "Collab Room server URL"
+        },
+        "collabRoom.autoSync": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically sync files on change"
+        },
+        "collabRoom.syncInterval": {
+          "type": "number",
+          "default": 5000,
+          "description": "File sync interval in milliseconds"
+        },
+        "collabRoom.showNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show collaboration notifications"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "eslint": "^8.28.0",
+    "typescript": "^4.9.4",
+    "@vscode/test-electron": "^2.2.0",
+    "vsce": "^2.15.0"
+  },
+  "dependencies": {
+    "socket.io-client": "^4.7.2",
+    "axios": "^1.4.0",
+    "chokidar": "^3.5.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/collab-room"
+  },
+  "license": "MIT"
+}
